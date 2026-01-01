@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureChat - Professional Encryption Messenger</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="auth-section" class="auth-container">
+        <div class="auth-tabs">
+            <button class="tab-btn active" data-tab="register"><i class="fas fa-user-plus"></i> Register</button>
+            <button class="tab-btn" data-tab="login"><i class="fas fa-sign-in-alt"></i> Login</button>
+        </div>
+        <div id="register-tab" class="tab-content active">
+            <h2>Create Your Secure Account</h2>
+            <form id="register-form">
+                <input type="text" id="reg-username" placeholder="Username" required>
+                <input type="email" id="reg-email" placeholder="Email" required>
+                <input type="password" id="reg-password" placeholder="Password (min 8 chars)" required minlength="8">
+                <button type="submit"><i class="fas fa-lock"></i> Secure Register</button>
+            </form>
+        </div>
+        <div id="login-tab" class="tab-content">
+            <h2>Access Your Vault</h2>
+            <form id="login-form">
+                <input type="text" id="login-username" placeholder="Username" required>
+                <input type="password" id="login-password" placeholder="Password" required>
+                <button type="submit"><i class="fas fa-key"></i> Unlock</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="dashboard" class="app-container" style="display: none;">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-archive"></i> Secure Messages</h3>
+                <button id="toggle-sidebar"><i class="fas fa-bars"></i></button>
+            </div>
+            <div id="messages-list" class="messages-sidebar"></div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="main-chat">
+            <div class="chat-header">
+                <h2><i class="fas fa-shield-alt"></i> Secure Self-Chat</h2>
+                <span id="user-name" class="user-status"></span>
+                <button id="logout"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+            <div id="chat-messages" class="chat-messages"></div>
+            <div class="compose-bar">
+                <textarea id="message-text" placeholder="Type your sensitive message... (Encrypts on send)" rows="1"></textarea>
+                <button id="encrypt-btn"><i class="fas fa-lock"></i> Encrypt & Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
